@@ -1,0 +1,118 @@
+/* @theme simple-white */
+
+@import 'default';
+
+section {
+  --color-fg: #000;
+  --color-muted: #8e8e8e;
+  --color-link: #1a73c8;
+
+  background: #fff;
+  color: var(--color-fg);
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif;
+  font-weight: 300;
+  font-size: 34px;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+  padding: 56px 72px 72px;
+  display: flex;
+  flex-direction: column;
+  place-content: flex-start stretch;
+}
+
+section h1,
+section h2 {
+  color: var(--color-fg);
+  font-weight: 600;
+  font-size: 52px;
+  line-height: 1.3;
+  /*margin: 0 0 32px;*/
+  padding: 0;
+  border: none;
+}
+
+section strong {
+  font-weight: 600;
+}
+
+section a {
+  color: var(--color-link);
+  text-decoration: underline;
+}
+
+/* 箇条書き: 見出しのすぐ下から、行間を広めに */
+section ul,
+section ol {
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+section li {
+  margin: 0.45em 0;
+}
+
+section li > ul,
+section li > ol {
+  margin: 0.2em 0;
+}
+
+section li li {
+  font-size: 0.9em;
+}
+
+/* ページ番号 */
+section::after {
+  color: var(--color-fg);
+  font-size: 20px;
+  right: 32px;
+  bottom: 24px;
+  padding: 0;
+}
+
+/* 表紙: 題名は中央、日付・会の名前・名前は下に */
+/* 先頭の要素は Marp 本体が margin-top: 0 !important にするので、
+   auto マージンではなく題名を伸ばして中で縦中央に置く */
+section.cover h1 {
+  font-size: 60px;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  margin-bottom: 0;
+}
+
+section.cover p {
+  font-size: 28px;
+  margin: 0 0 24px;
+}
+
+/* 中央寄せの1枚 (月の見出し・一言のスライド) */
+section.lead {
+  place-content: center center;
+  align-items: center;
+  text-align: center;
+}
+
+section.lead h1,
+section.lead h2 {
+  font-size: 72px;
+  margin: 0;
+}
+
+section.lead p {
+  font-size: 56px;
+  line-height: 1.6;
+  margin: 0.2em 0;
+}
+
+section.lead img {
+  margin-top: 24px;
+}
+
+/* 目次: 今の項目だけ濃く */
+.toc li {
+  color: var(--color-muted);
+}
+
+.toc li:has(.current) {
+  color: var(--color-fg);
+}
